@@ -1,0 +1,30 @@
+config {
+    type: "operations",
+    schema: "RAW_CALIMACO",
+    name: "TBL_CATALOGUE_USERS_RAW",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CALIMACO.TBL_CATALOGUE_USERS_RAW
+(
+  `company` STRING NOT NULL,
+  `user` INT64,
+  `alias` STRING NOT NULL,
+  `password` STRING,
+  `status` STRING NOT NULL,
+  `name` STRING,
+  `currency` STRING,
+  `email` STRING,
+  `otp` STRING,
+  `parent` INT64,
+  `lang` STRING NOT NULL,
+  `number_format` STRING NOT NULL,
+  `created_date` DATETIME,
+  `last_password_update` DATETIME,
+  `init_page` STRING,
+  `expire_session` NUMERIC(3,0) NOT NULL,
+  `user_azure` STRING,
+  `national_id_type` STRING,
+  `national_id` STRING
+);

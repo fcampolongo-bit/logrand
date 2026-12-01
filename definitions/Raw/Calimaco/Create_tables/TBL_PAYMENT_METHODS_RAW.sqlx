@@ -1,0 +1,17 @@
+config {
+    type: "operations",
+    schema: "RAW_CALIMACO",
+    name: "TBL_PAYMENT_METHODS_RAW",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CALIMACO.TBL_PAYMENT_METHODS_RAW
+(
+  `method` STRING NOT NULL,
+  `name` STRING,
+  `type` STRING,
+  `parent_method` STRING,
+  `visible` NUMERIC(3,0),
+  `config` STRING
+);

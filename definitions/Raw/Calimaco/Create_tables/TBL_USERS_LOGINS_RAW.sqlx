@@ -1,0 +1,18 @@
+config {
+    type: "operations",
+    schema: "RAW_CALIMACO",
+    name: "TBL_USERS_LOGINS_RAW",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CALIMACO.TBL_USERS_LOGINS_RAW
+(
+  `user` INT64 NOT NULL,
+  `login_date` DATETIME,
+  `status` STRING,
+  `ip` STRING,
+  `useragent` STRING,
+  `session` STRING,
+  `country` STRING
+);

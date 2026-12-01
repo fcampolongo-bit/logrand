@@ -1,0 +1,23 @@
+config {
+    type: "operations",
+    schema: "RAW_CALIMACO",
+    name: "TBL_CATALOGUE_MACHINES_COMPANIES_RAW",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CALIMACO.TBL_CATALOGUE_MACHINES_COMPANIES_RAW
+(
+  `company` STRING NOT NULL,
+  `machine` INT64 NOT NULL,
+  `set` STRING,
+  `status` STRING,
+  `tags` STRING,
+  `logo` STRING,
+  `rtp` FLOAT64,
+  `demo_allowed` INT64 NOT NULL,
+  `regulation_code` STRING,
+  `regulation_version` STRING,
+  `gaming_session_required` INT64,
+  `xp_multiplier` NUMERIC(10,2)
+);

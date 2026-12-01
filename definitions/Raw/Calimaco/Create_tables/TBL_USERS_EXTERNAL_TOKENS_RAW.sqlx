@@ -1,0 +1,18 @@
+config {
+    type: "operations",
+    schema: "RAW_CALIMACO",
+    name: "TBL_USERS_EXTERNAL_TOKENS_RAW",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CALIMACO.TBL_USERS_EXTERNAL_TOKENS_RAW
+(
+  `company` STRING NOT NULL,
+  `db` INT64 NOT NULL,
+  `user` INT64 NOT NULL,
+  `provider` STRING NOT NULL,
+  `token` STRING NOT NULL,
+  `created_date` DATETIME,
+  `status` STRING
+);

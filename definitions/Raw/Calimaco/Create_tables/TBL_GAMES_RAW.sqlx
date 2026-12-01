@@ -8,16 +8,16 @@ config {
 
 CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CALIMACO.TBL_GAMES_RAW
 (
- 	db int NOT NULL,
-	company STRING NOT NULL,
-	user bigint NOT NULL,
-	provider STRING NOT NULL,
-	machine bigint NOT NULL,
-	game STRING NOT NULL,
-	wager bigint ,
-	winning bigint ,
-	status STRING ,
-	account STRING ,
-	created_date DATETIME ,
-	updated_date DATETIME 
-)
+  `db` INT64 NOT NULL,
+  `company` STRING NOT NULL,
+  `user` INT64 NOT NULL,
+  `provider` STRING NOT NULL,
+  `machine` INT64 NOT NULL,
+  `game` STRING NOT NULL,
+  `wager` NUMERIC(18,2),
+  `winning` NUMERIC(18,2),
+  `status` STRING,
+  `account` STRING,
+  `created_date` DATETIME,
+  `updated_date` DATETIME
+);

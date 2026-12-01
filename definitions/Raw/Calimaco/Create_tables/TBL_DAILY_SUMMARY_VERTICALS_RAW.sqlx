@@ -1,0 +1,21 @@
+config {
+    type: "operations",
+    schema: "RAW_CALIMACO",
+    name: "TBL_DAILY_SUMMARY_VERTICALS_RAW",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CALIMACO.TBL_DAILY_SUMMARY_VERTICALS_RAW
+(
+  `summary_date` DATE NOT NULL,
+  `company` STRING NOT NULL,
+  `provider` STRING NOT NULL,
+  `players` INT64,
+  `rounds` INT64,
+  `wagers` INT64,
+  `winnings` INT64,
+  `bonus_rounds` INT64,
+  `bonus_wagers` INT64,
+  `bonus_winnings` INT64
+);

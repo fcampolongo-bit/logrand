@@ -1,0 +1,27 @@
+config {
+    type: "operations",
+    schema: "RAW_CALIMACO",
+    name: "TBL_SHOPS_RAW",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CALIMACO.TBL_SHOPS_RAW
+(
+  `shop` INT64,
+  `company` STRING NOT NULL,
+  `name` STRING NOT NULL,
+  `external_id` STRING,
+  `address` STRING,
+  `longitude` STRING,
+  `latitude` STRING,
+  `country` STRING,
+  `state` STRING,
+  `province` STRING,
+  `city` STRING,
+  `status` STRING,
+  `can_withdraw` INT64,
+  `can_deposit` INT64,
+  `red_id` INT64,
+  `is_test` INT64
+);

@@ -1,0 +1,36 @@
+config {
+    type: "operations",
+    schema: "RAW_CALIMACO",
+    name: "TBL_USERS_BETS_SELECTIONS_RAW",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CALIMACO.TBL_USERS_BETS_SELECTIONS_RAW
+(
+  `db` INT64 NOT NULL,
+  `company` STRING NOT NULL,
+  `operation` INT64 NOT NULL,
+  `user` INT64 NOT NULL,
+  `event` STRING NOT NULL,
+  `game` STRING,
+  `selection_id` STRING NOT NULL,
+  `event_name` STRING,
+  `market` STRING NOT NULL,
+  `market_name` STRING,
+  `category` STRING,
+  `category_name` STRING,
+  `championship` STRING,
+  `championship_name` STRING,
+  `championship_gender` STRING,
+  `championship_category` STRING,
+  `sport` STRING,
+  `sport_name` STRING,
+  `event_date` DATETIME,
+  `event_end_date` DATETIME,
+  `selection` STRING NOT NULL,
+  `odds` NUMERIC(20,6),
+  `is_live` NUMERIC(3,0),
+  `wager` NUMERIC(18,2),
+  `status` INT64
+);

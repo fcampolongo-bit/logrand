@@ -1,0 +1,21 @@
+config {
+    type: "operations",
+    schema: "RAW_CALIMACO",
+    name: "TBL_USERS_ACCOUNTS_RAW",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CALIMACO.TBL_USERS_ACCOUNTS_RAW
+(
+  `db` INT64 NOT NULL,
+  `company` STRING NOT NULL,
+  `user` INT64 NOT NULL,
+  `account` STRING NOT NULL,
+  `currency` STRING NOT NULL,
+  `amount` NUMERIC(18,2) NOT NULL,
+  `updated_date` DATETIME,
+  `active` NUMERIC(3,0) NOT NULL,
+  `machines` STRING,
+  `forbidden_machines` STRING
+);

@@ -1,0 +1,20 @@
+config {
+    type: "operations",
+    schema: "RAW_CALIMACO",
+    name: "TBL_USERS_NOTES_RAW",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CALIMACO.TBL_USERS_NOTES_RAW
+(
+  `db` INT64 NOT NULL,
+  `user` INT64 NOT NULL,
+  `company` STRING NOT NULL,
+  `note` INT64,
+  `author` INT64 NOT NULL,
+  `created_date` DATETIME,
+  `title` STRING,
+  `content` STRING,
+  `department` STRING
+);

@@ -1,0 +1,14 @@
+config {
+    type: "operations",
+    schema: "RAW_CALIMACO",
+    name: "TBL_USERS_ROLES_RAW",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CALIMACO.TBL_USERS_ROLES_RAW
+(
+  `user` INT64 NOT NULL,
+  `company` STRING NOT NULL,
+  `role` STRING NOT NULL
+);

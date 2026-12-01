@@ -1,0 +1,29 @@
+config {
+    type: "operations",
+    schema: "RAW_CALIMACO",
+    name: "TBL_DAILY_SUMMARY_USERS_DETAILS_RAW",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CALIMACO.TBL_DAILY_SUMMARY_USERS_DETAILS_RAW
+(
+  `company` STRING NOT NULL,
+  `user` INT64 NOT NULL,
+  `summary_date` DATETIME NOT NULL,
+  `total_cash_sportbets` NUMERIC(38,2),
+  `total_cash_sportwins` NUMERIC(38,2),
+  `total_bonus_sportbets` NUMERIC(38,2),
+  `total_bonus_sportwins` NUMERIC(38,2),
+  `total_cash_casinobets` NUMERIC(38,2),
+  `total_bonus_casinobets` NUMERIC(38,2),
+  `total_cash_casinowins` NUMERIC(38,2),
+  `total_bonus_casinowins` NUMERIC(38,2),
+  `count_sportbets` INT64,
+  `count_casinobets` INT64,
+  `total_deposits` NUMERIC(38,2),
+  `count_deposits` INT64,
+  `total_payouts` NUMERIC(38,2),
+  `count_payouts` INT64,
+  `converted_promotions` NUMERIC(38,2)
+);

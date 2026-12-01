@@ -1,0 +1,21 @@
+config {
+    type: "operations",
+    schema: "RAW_CALIMACO",
+    name: "TBL_PROVIDERS_RAW",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CALIMACO.TBL_PROVIDERS_RAW
+(
+  `company` STRING NOT NULL,
+  `provider` STRING NOT NULL,
+  `name` STRING,
+  `status` STRING,
+  `config` STRING,
+  `type` STRING,
+  `vertical` STRING,
+  `super_provider` STRING,
+  `view_order` INT64 NOT NULL,
+  `regulation_code` STRING
+);

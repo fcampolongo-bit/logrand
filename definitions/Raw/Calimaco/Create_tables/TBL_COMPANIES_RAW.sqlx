@@ -1,0 +1,18 @@
+config {
+    type: "operations",
+    schema: "RAW_CALIMACO",
+    name: "TBL_COMPANIES_RAW",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CALIMACO.TBL_COMPANIES_RAW
+(
+  `company` STRING NOT NULL,
+  `name` STRING,
+  `regulation` STRING NOT NULL,
+  `base_currency` STRING,
+  `config` STRING,
+  `timezone_init` INT64 NOT NULL,
+  `timezone_end` INT64 NOT NULL
+);

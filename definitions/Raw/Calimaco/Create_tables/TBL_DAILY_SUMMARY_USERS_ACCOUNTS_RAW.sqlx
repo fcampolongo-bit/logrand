@@ -5,27 +5,29 @@ config {
     database: (databases.raw),
     hasOutput: true
 }
-CREATE TABLE IF NOT EXISTS ${databases.raw}. RAW_CALIMACO.TBL_DAILY_SUMMARY_USERS_ACCOUNTS_RAW(	
-company STRING NOT NULL,
-	user bigint NOT NULL,
-	summary_date date NOT NULL,
-	account STRING NOT NULL,
-	currency STRING NOT NULL,
-	deposits bigint NOT NULL,
-	payouts bigint NOT NULL,
-	wagers bigint ,
-	winnings bigint ,
-	promotions bigint ,
-	converted_promotions bigint ,
-	wagers_count bigint ,
-	winnings_count bigint ,
-	deposits_count bigint ,
-	payouts_count bigint ,
-	manual bigint NOT NULL,
-	jackpot_contributions bigint NOT NULL,
-	jackpot_prizes bigint NOT NULL,
-	commissions bigint NOT NULL,
-	trans_out bigint NOT NULL,
-	trans_in bigint NOT NULL,
-	taxes bigint NOT NULL
-	)
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CALIMACO.TBL_DAILY_SUMMARY_USERS_ACCOUNTS_RAW
+(
+  `company` STRING NOT NULL,
+  `user` INT64 NOT NULL,
+  `summary_date` DATE NOT NULL,
+  `account` STRING NOT NULL,
+  `currency` STRING NOT NULL,
+  `deposits` INT64 NOT NULL,
+  `payouts` INT64 NOT NULL,
+  `wagers` INT64,
+  `winnings` INT64,
+  `promotions` INT64,
+  `converted_promotions` INT64,
+  `wagers_count` INT64,
+  `winnings_count` INT64,
+  `deposits_count` INT64,
+  `payouts_count` INT64,
+  `manual` INT64 NOT NULL,
+  `jackpot_contributions` INT64 NOT NULL,
+  `jackpot_prizes` INT64 NOT NULL,
+  `commissions` INT64 NOT NULL,
+  `trans_out` INT64 NOT NULL,
+  `trans_in` INT64 NOT NULL,
+  `taxes` INT64 NOT NULL
+);

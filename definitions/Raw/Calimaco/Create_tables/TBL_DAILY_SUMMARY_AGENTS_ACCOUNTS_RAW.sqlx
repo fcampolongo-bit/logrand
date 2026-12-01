@@ -1,0 +1,37 @@
+config {
+    type: "operations",
+    schema: "RAW_CALIMACO",
+    name: "TBL_DAILY_SUMMARY_AGENTS_ACCOUNTS_RAW",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CALIMACO.TBL_DAILY_SUMMARY_AGENTS_ACCOUNTS_RAW
+(
+  `company` STRING NOT NULL,
+  `summary_date` DATE NOT NULL,
+  `currency` STRING NOT NULL,
+  `agent` INT64 NOT NULL,
+  `deposits` INT64 NOT NULL,
+  `payouts` INT64 NOT NULL,
+  `registers` INT64 NOT NULL,
+  `wagers` INT64 NOT NULL,
+  `winnings` INT64 NOT NULL,
+  `promotions` INT64 NOT NULL,
+  `converted_promotions` INT64 NOT NULL,
+  `depositors` INT64 NOT NULL,
+  `withdrawers` INT64 NOT NULL,
+  `betting_wagers` INT64 NOT NULL,
+  `betting_winnings` INT64 NOT NULL,
+  `wagers_bonus` INT64 NOT NULL,
+  `winnings_bonus` INT64 NOT NULL,
+  `betting_wagers_bonus` INT64 NOT NULL,
+  `betting_winnings_bonus` INT64 NOT NULL,
+  `manual` INT64 NOT NULL,
+  `jackpot_contributions` INT64 NOT NULL,
+  `jackpot_prizes` INT64 NOT NULL,
+  `commissions` INT64 NOT NULL,
+  `trans_out` INT64 NOT NULL,
+  `trans_in` INT64 NOT NULL,
+  `taxes` INT64 NOT NULL
+);
