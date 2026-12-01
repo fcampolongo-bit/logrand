@@ -13,8 +13,4 @@ SELECT
   Monto,
   CURRENT_TIMESTAMP() AS ingestion_ts
 FROM
-
   ${ref("STG_INTERFACES", "TBL_CORTE_CAJA_SIMPHONY_STG")}
-
- 
-
