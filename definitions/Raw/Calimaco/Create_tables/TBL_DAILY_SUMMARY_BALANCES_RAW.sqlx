@@ -6,12 +6,11 @@ config {
     hasOutput: true
 }
 
-
 CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CALIMACO.TBL_DAILY_SUMMARY_BALANCES_RAW
 (
-company STRING NOT NULL,
-	account STRING NOT NULL,
-	currency STRING NOT NULL,
-	summary_date date NOT NULL,
-	amount bigint NOT NULL
-	)
+  `company` STRING NOT NULL,
+  `account` STRING NOT NULL,
+  `currency` STRING NOT NULL,
+  `summary_date` DATE NOT NULL,
+  `amount` INT64 NOT NULL
+);

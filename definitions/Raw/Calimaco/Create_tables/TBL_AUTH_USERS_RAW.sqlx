@@ -1,0 +1,38 @@
+config {
+    type: "operations",
+    schema: "RAW_CALIMACO",
+    name: "TBL_AUTH_USERS_RAW",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CALIMACO.TBL_AUTH_USERS_RAW
+(
+  `user` INT64,
+  `company` STRING,
+  `alias` STRING,
+  `password` STRING,
+  `email` STRING,
+  `status` STRING,
+  `type` INT64,
+  `db` INT64,
+  `website` STRING,
+  `national_id_type` STRING,
+  `national_id` STRING,
+  `otp` STRING,
+  `created_date` DATETIME,
+  `external_id` STRING,
+  `activation_code` STRING,
+  `last_login_date` DATETIME,
+  `last_ip` STRING,
+  `register_ip` STRING,
+  `mobile` STRING,
+  `regulatory_status` STRING,
+  `login_errors` INT64 NOT NULL,
+  `facebook_id` STRING,
+  `google_id` STRING,
+  `last_password_update` DATETIME,
+  `apple_id` STRING,
+  `miracl_id` STRING,
+  `user_agent` STRING
+);

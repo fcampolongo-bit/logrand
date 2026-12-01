@@ -1,0 +1,16 @@
+config {
+    type: "operations",
+    schema: "RAW_CALIMACO",
+    name: "TBL_TAXES_OPERATIONS_RAW",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CALIMACO.TBL_TAXES_OPERATIONS_RAW
+(
+  `db` INT64 NOT NULL,
+  `company` STRING NOT NULL,
+  `operation` INT64 NOT NULL,
+  `tax_operation` INT64 NOT NULL,
+  `is_rollbacked` NUMERIC(3,0)
+);

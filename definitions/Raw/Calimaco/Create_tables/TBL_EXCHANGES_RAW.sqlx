@@ -1,0 +1,17 @@
+config {
+    type: "operations",
+    schema: "RAW_CALIMACO",
+    name: "TBL_EXCHANGES_RAW",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CALIMACO.TBL_EXCHANGES_RAW
+(
+  `currency` STRING NOT NULL,
+  `exchange_currency` STRING NOT NULL,
+  `init_date` DATE NOT NULL,
+  `end_date` DATE,
+  `value` BIGNUMERIC(22,10) NOT NULL,
+  `kpi_value` BIGNUMERIC(22,10) NOT NULL
+);

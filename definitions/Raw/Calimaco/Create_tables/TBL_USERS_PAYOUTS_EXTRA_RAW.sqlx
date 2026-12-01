@@ -1,0 +1,29 @@
+config {
+    type: "operations",
+    schema: "RAW_CALIMACO",
+    name: "TBL_USERS_PAYOUTS_EXTRA_RAW",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CALIMACO.TBL_USERS_PAYOUTS_EXTRA_RAW
+(
+  `db` INT64 NOT NULL,
+  `user` INT64 NOT NULL,
+  `operation` INT64 NOT NULL,
+  `last_payout_ok_date` DATETIME,
+  `deposits` INT64,
+  `low_odds` INT64,
+  `promotions_redeemed` INT64,
+  `magic_number` NUMERIC(10,2),
+  `approved_date` DATETIME,
+  `approved_by` INT64,
+  `processed_date` DATETIME,
+  `processed_by` INT64,
+  `reject_reason` STRING,
+  `reject_client_message` STRING,
+  `at_category` INT64 NOT NULL,
+  `altenar_category` INT64 NOT NULL,
+  `bc_category` INT64 NOT NULL,
+  `processor` STRING
+);
