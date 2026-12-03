@@ -1,0 +1,21 @@
+config {
+  type: "table",
+  database: databases.stage,
+  schema: "STG_DATASET_ARCHIVOS",
+  name: "TBL_BASE_GAS_STG",
+  tags: ["carga_full_mensual_stg_archivos"]
+}
+
+SELECT
+  SAFE_CAST(Fecha AS DATE) AS Fecha,
+  CASE
+    WHEN UPPER(TRIM(CAST(Mes AS STRING))) IN ("", "NULL", "NONE", "N/A") THEN NULL
+    ELSE TRIM(CAST(Mes AS STRING))
+  END AS Mes,
+  CASE
+    WHEN UPPER(TRIM(CAST(Sala AS STRING))) IN ("", "NULL", "NONE", "N/A") THEN NULL
+    ELSE TRIM(CAST(Sala AS STRING))
+  END AS Sala,
+  ROUND(SAFE_CAST(Monto AS NUMERIC), 2) AS Monto,
+  ROUND(SAFE_CAST(Lts AS NUMERIC), 2) AS Lts
+FROM ${ref(databases.raw, "DATASET_ARCHIVOS", "TBL_BASE_GAS_RAW")}
