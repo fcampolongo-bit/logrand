@@ -1,0 +1,21 @@
+config {
+  type: "table",
+  database: databases.golden,
+  schema: "GLD_REPORTE_TRANSITORIO",
+  name: "TBL_BASE_AYD",
+  tags: ["carga_full_mensual_golden_archivos"]
+}
+
+SELECT
+  SAFE_CAST(Fecha AS DATE) AS fecha,
+  CASE
+    WHEN UPPER(TRIM(CAST(Mes AS STRING))) IN ("", "NULL", "NONE", "N/A") THEN NULL
+    ELSE TRIM(CAST(Mes AS STRING))
+  END AS mes,
+  CASE
+    WHEN UPPER(TRIM(CAST(Sala AS STRING))) IN ("", "NULL", "NONE", "N/A") THEN NULL
+    ELSE TRIM(CAST(Sala AS STRING))
+  END AS sala,
+  ROUND(SAFE_CAST(Monto AS NUMERIC), 2) AS monto,
+  ROUND(SAFE_CAST(M3 AS NUMERIC), 2) AS m3
+FROM ${ref(databases.stage, "STG_DATASET_ARCHIVOS", "TBL_BASE_AYD_STG")}

@@ -1,0 +1,27 @@
+config {
+  type: "table",
+  database: databases.golden,
+  schema: "GLD_REPORTE_TRANSITORIO",
+  name: "TBL_BASE_PLANTILLA",
+  tags: ["carga_full_mensual_golden_archivos"]
+}
+
+SELECT
+  SAFE_CAST(Fecha AS DATE) AS fecha,
+  CASE
+    WHEN UPPER(TRIM(CAST(Zona AS STRING))) IN ("", "NULL", "NONE", "N/A") THEN NULL
+    ELSE TRIM(CAST(Zona AS STRING))
+  END AS zona,
+  CASE
+    WHEN UPPER(TRIM(CAST(Mes AS STRING))) IN ("", "NULL", "NONE", "N/A") THEN NULL
+    ELSE TRIM(CAST(Mes AS STRING))
+  END AS mes,
+  CASE
+    WHEN UPPER(TRIM(CAST(Sala AS STRING))) IN ("", "NULL", "NONE", "N/A") THEN NULL
+    ELSE TRIM(CAST(Sala AS STRING))
+  END AS sala,
+  SAFE_CAST(ROUND(SAFE_CAST(`Mantenimiento-Autorizadas` AS NUMERIC), 0) AS NUMERIC) AS mantenimiento_autorizadas,
+  SAFE_CAST(ROUND(SAFE_CAST(`Mantenimiento-Activos` AS NUMERIC), 0) AS NUMERIC) AS mantenimiento_activos,
+  SAFE_CAST(ROUND(SAFE_CAST(`Imagen-Autorizadas` AS NUMERIC), 0) AS NUMERIC) AS imagen_autorizadas,
+  SAFE_CAST(ROUND(SAFE_CAST(`Imagen-Activos` AS NUMERIC), 0) AS NUMERIC) AS imagen_activos
+FROM ${ref(databases.stage, "STG_DATASET_ARCHIVOS", "TBL_BASE_PLANTILLA_STG")}
