@@ -18,4 +18,4 @@ SELECT
   END AS Sala,
   ROUND(SAFE_CAST(Monto AS NUMERIC), 2) AS Monto,
   ROUND(SAFE_CAST(Lts AS NUMERIC), 2) AS Lts
-FROM ${ref(databases.raw, "DATASET_ARCHIVOS", "TBL_BASE_GAS_RAW")}
+FROM ${ref(databases.raw, "DATASET_ARCHIVOS", "TBL_BASE_GAS")}

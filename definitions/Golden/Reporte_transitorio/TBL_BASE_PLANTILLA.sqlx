@@ -20,8 +20,8 @@ SELECT
     WHEN UPPER(TRIM(CAST(Sala AS STRING))) IN ("", "NULL", "NONE", "N/A") THEN NULL
     ELSE TRIM(CAST(Sala AS STRING))
   END AS sala,
-  SAFE_CAST(ROUND(SAFE_CAST(`Mantenimiento-Autorizadas` AS NUMERIC), 0) AS NUMERIC) AS mantenimiento_autorizadas,
-  SAFE_CAST(ROUND(SAFE_CAST(`Mantenimiento-Activos` AS NUMERIC), 0) AS NUMERIC) AS mantenimiento_activos,
-  SAFE_CAST(ROUND(SAFE_CAST(`Imagen-Autorizadas` AS NUMERIC), 0) AS NUMERIC) AS imagen_autorizadas,
-  SAFE_CAST(ROUND(SAFE_CAST(`Imagen-Activos` AS NUMERIC), 0) AS NUMERIC) AS imagen_activos
+  SAFE_CAST(ROUND(SAFE_CAST(Mantenimiento_Autorizadas AS NUMERIC), 0) AS NUMERIC) AS mantenimiento_autorizadas,
+  SAFE_CAST(ROUND(SAFE_CAST(Mantenimiento_Activos AS NUMERIC), 0) AS NUMERIC) AS mantenimiento_activos,
+  SAFE_CAST(ROUND(SAFE_CAST(Imagen_Autorizadas AS NUMERIC), 0) AS NUMERIC) AS imagen_autorizadas,
+  SAFE_CAST(ROUND(SAFE_CAST(Imagen_Activos AS NUMERIC), 0) AS NUMERIC) AS imagen_activos
 FROM ${ref(databases.stage, "STG_DATASET_ARCHIVOS", "TBL_BASE_PLANTILLA_STG")}
