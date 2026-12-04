@@ -1,0 +1,27 @@
+config {
+    type: "operations",
+    schema: "RAW_CAPITALHUMANO",
+    name: "TBL_HRP1000_RAW",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CAPITALHUMANO.TBL_HRP1000_RAW
+(
+  `PLVAR` STRING,
+  `OTYPE` STRING,
+  `OBJID` INT64,
+  `ISTAT` STRING,
+  `BEGDA` DATETIME,
+  `ENDDA` DATETIME,
+  `SEQNR` INT64,
+  `OTJID` STRING,
+  `INFTY` STRING,
+  `AEDTM` DATETIME,
+  `UNAME` STRING,
+  `REASN` STRING,
+  `HISTO` STRING,
+  `ITXNR` INT64,
+  `SHORT` STRING,
+  `STEXT` STRING
+);

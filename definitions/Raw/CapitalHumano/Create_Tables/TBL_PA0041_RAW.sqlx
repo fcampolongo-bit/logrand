@@ -1,0 +1,24 @@
+config {
+    type: "operations",
+    schema: "RAW_CAPITALHUMANO",
+    name: "TBL_PA0041_RAW",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CAPITALHUMANO.TBL_PA0041_RAW
+(
+  `PERNR` INT64,
+  `SUBTY` STRING,
+  `OBJPS` STRING,
+  `SPRPS` STRING,
+  `ENDDA` DATETIME,
+  `BEGDA` DATETIME,
+  `SEQNR` INT64,
+  `AEDTM` DATETIME,
+  `UNAME` STRING,
+  `DAR01` STRING,
+  `DAT01` DATETIME,
+  `DAR02` STRING,
+  `DAT02` DATETIME
+);
