@@ -1,0 +1,16 @@
+config {
+    type: "operations",
+    schema: "RAW_CAPITALHUMANO",
+    name: "TBL_T529U_RAW",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS ${databases.raw}.RAW_CAPITALHUMANO.TBL_T529U_RAW
+(
+  `MANDT` STRING,
+  `SPRSL` STRING,
+  `STATN` STRING,
+  `STATV` STRING,
+  `TEXT1` STRING
+);
