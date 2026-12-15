@@ -1,0 +1,9 @@
+config {
+  type: "table",
+  database: databases.golden,
+  schema: "GLD_ADMINISTRACION_DE_PAGOS_Y_RIESGOS",
+  name: "TBL_USERS_NOTES_GLD"
+}
+
+SELECT *
+FROM ${ref(databases.stage, "STG_CALIMACO", "TBL_USERS_NOTES_STG")}

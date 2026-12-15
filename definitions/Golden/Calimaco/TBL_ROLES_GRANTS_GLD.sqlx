@@ -1,0 +1,9 @@
+config {
+  type: "table",
+  database: databases.golden,
+  schema: "GLD_TECNOLOGIA_EN_LINEA",
+  name: "TBL_ROLES_GRANTS_GLD"
+}
+
+SELECT *
+FROM ${ref(databases.stage, "STG_CALIMACO", "TBL_ROLES_GRANTS_STG")}

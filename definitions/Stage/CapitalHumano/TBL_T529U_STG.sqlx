@@ -1,0 +1,9 @@
+config {
+  type: "table",
+  database: databases.stage,
+  schema: "STG_CAPITAL_HUMANO",
+  name: "TBL_T529U_STG"
+}
+
+SELECT *
+FROM ${ref(databases.raw, "RAW_CAPITALHUMANO", "TBL_T529U_RAW")}

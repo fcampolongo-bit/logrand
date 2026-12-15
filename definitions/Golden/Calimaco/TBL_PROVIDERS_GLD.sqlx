@@ -1,0 +1,9 @@
+config {
+  type: "table",
+  database: databases.golden,
+  schema: "GLD_PRODUCTO_CASINO",
+  name: "TBL_PROVIDERS_GLD"
+}
+
+SELECT *
+FROM ${ref(databases.stage, "STG_CALIMACO", "TBL_PROVIDERS_STG")}

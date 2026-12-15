@@ -1,0 +1,9 @@
+config {
+  type: "table",
+  database: databases.golden,
+  schema: "GLD_CAPITAL_HUMANO_CORPORATIVO",
+  name: "TBL_PA0041_GLD"
+}
+
+SELECT *
+FROM ${ref(databases.stage, "STG_CAPITAL_HUMANO", "TBL_PA0041_STG")}

@@ -1,0 +1,9 @@
+config {
+  type: "table",
+  database: databases.stage,
+  schema: "STG_CALIMACO",
+  name: "TBL_USERS_BETS_DETAILS_STG"
+}
+
+SELECT *
+FROM ${ref(databases.raw, "RAW_CALIMACO", "TBL_USERS_BETS_DETAILS_RAW")}
